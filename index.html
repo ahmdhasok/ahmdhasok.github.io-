@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>أحمد · ahmeed_4_design — مصمم جرافيك</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      /* Design departure: one navy studio theme, Cairo, blue glow, gold accents. */
+      :root,
+      :root[data-theme="light"],
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --x-navy: #0a1630;
+        --x-navy-2: #0e1b33;
+        --x-blue: #1e5bff;
+        --x-blue-2: #2a6cf0;
+        --x-gold: #e0a21b;
+        --fill-primary-on: #0a1630;
+        --fill-primary: #ffffff;
+        --text-primary-on: #0a1630;
+        --text-secondary-on: #4a5a7a;
+        --text-primary: #ffffff;
+        --text-secondary: #b3c0dc;
+        --fill-tertiary: #13254a;
+        --fill-segment: #dfe6f5;
+        --stroke-primary: rgb(255 255 255 / 0.16);
+        --stroke-secondary: rgb(255 255 255 / 0.08);
+        --stroke-primary-on: rgb(10 22 48 / 0.1);
+        --hover-wash: rgb(255 255 255 / 0.06);
+        --mat-inverse: rgb(255 255 255 / 0.9);
+        --sans: "Cairo", system-ui, sans-serif;
+        --lh: 1.6;
+        --type-title: 800 clamp(26px, 4vw, 38px) / 1.35 var(--sans);
+        --type-heading: 800 var(--size-heading) / 1.4 var(--sans);
+        --type-display: 900 clamp(30px, 6vw, 56px) / 1.3 var(--sans);
+      }
+      body {
+        background:
+          radial-gradient(60% 40% at 80% 0%, rgb(30 91 255 / 0.32), transparent 70%),
+          radial-gradient(50% 30% at 10% 45%, rgb(42 108 240 / 0.16), transparent 70%),
+          linear-gradient(180deg, var(--x-navy) 0%, var(--x-navy-2) 100%) var(--x-navy);
+        background-color: var(--x-navy);
+        background-attachment: fixed;
+      }
+      .theme-btn { display: none; }
+
+      /* Hero */
+      .x-hero { display: grid; gap: clamp(20px, 3vw, 32px); padding-top: clamp(16px, 3vw, 32px); }
+      .x-hero__copy { display: grid; gap: 12px; justify-items: start; }
+      .x-brand {
+        display: inline-flex; align-items: center; gap: 8px;
+        font: 700 var(--size-small) / 1.4 var(--sans); color: var(--text-secondary);
+      }
+      .x-brand::before {
+        content: ""; width: 8px; height: 8px; border-radius: 50%;
+        background: var(--x-gold); box-shadow: 0 0 10px var(--x-gold);
+      }
+      .x-brand bdi { direction: ltr; color: var(--text-primary); }
+      .x-hero h1 { font: var(--type-display); max-width: 18ch; }
+      .x-hero h1 em {
+        font-style: normal;
+        color: #7fa6ff;
+        text-shadow: 0 0 24px rgb(30 91 255 / 0.55);
+      }
+      .x-hero__sub { font: 600 var(--size-lede) / 1.6 var(--sans); color: var(--text-secondary); }
+      .x-hero__shot {
+        margin: 0; position: relative; border-radius: var(--r-l);
+        box-shadow: 0 0 0 1px var(--stroke-primary), 0 20px 80px rgb(30 91 255 / 0.35);
+        overflow: hidden; background: var(--x-navy-2);
+      }
+      .x-hero__shot img { width: 100%; height: auto; }
+
+      .x-cta {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 48px; padding: 0 22px; border-radius: var(--r-pill);
+        background: linear-gradient(135deg, var(--x-blue), var(--x-blue-2));
+        color: #fff; font: 700 var(--size-body) / 1 var(--sans); text-decoration: none;
+        box-shadow: 0 8px 30px rgb(30 91 255 / 0.45);
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) ease;
+      }
+      .x-cta:hover { box-shadow: 0 10px 40px rgb(30 91 255 / 0.65); }
+      .x-cta:active { transform: scale(0.97); }
+      .x-cta svg { flex: none; }
+
+      /* Section heading underline in gold */
+      .x-mark { position: relative; display: inline-block; }
+      .x-mark::after {
+        content: ""; position: absolute; inset-inline-start: 0; bottom: -6px;
+        width: 44px; height: 3px; border-radius: 3px; background: var(--x-gold);
+      }
+
+      /* Services */
+      .x-services { display: grid; gap: 12px; grid-template-columns: 1fr; }
+      @media (min-width: 761px) { .x-services { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+      @media (min-width: 1000px) { .x-services { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+      /* Hero / contact action row */
+      .x-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .x-band .x-actions { justify-content: center; }
+      .x-cta--ghost {
+        min-height: var(--tap); padding: 0 16px; font-size: var(--size-small);
+        background: #13254a; box-shadow: 0 0 0 1px var(--stroke-primary);
+      }
+      .x-cta--ghost:hover { background: #1c3266; box-shadow: 0 0 0 1px rgb(42 108 240 / 0.6); }
+
+      /* About */
+      .x-about { display: grid; gap: clamp(20px, 3vw, 32px); align-items: center; }
+      @media (min-width: 761px) { .x-about { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+      .x-about figure { margin: 0; }
+      .x-about h3 { font: var(--type-title); margin-bottom: 14px; }
+      .x-about ul { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+      .x-about li {
+        position: relative; padding-inline-start: 20px; color: var(--text-secondary);
+      }
+      .x-about li::before {
+        content: ""; position: absolute; inset-inline-start: 0; top: 0.7em;
+        width: 8px; height: 8px; border-radius: 50%; background: var(--x-gold);
+      }
+
+      /* Print carousels */
+      .x-prints { display: grid; gap: clamp(36px, 5vw, 56px); }
+      @media (min-width: 900px) { .x-prints { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; } }
+      .x-print { min-width: 0; }
+      .x-print .x-slide img { aspect-ratio: 4 / 5; object-fit: contain; }
+      .x-print h3 { font: var(--type-heading); text-align: center; margin-bottom: 4px; }
+      .x-print__sub { text-align: center; color: var(--text-secondary); font-size: var(--size-small); margin-bottom: 14px; }
+      .x-print__link { text-align: center; margin-top: 4px; }
+      .x-service {
+        padding: 22px; border-radius: var(--r-m);
+        background: linear-gradient(160deg, rgb(30 91 255 / 0.16), var(--fill-tertiary) 60%);
+        border: 1px solid var(--stroke-primary);
+      }
+      .x-service__icon {
+        width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 14px;
+        border-radius: var(--r-s); color: #fff;
+        background: linear-gradient(135deg, var(--x-blue), var(--x-blue-2));
+        box-shadow: 0 6px 24px rgb(30 91 255 / 0.4);
+      }
+      .x-service h3 { font: var(--type-heading); margin-bottom: 6px; }
+      .x-service p { color: var(--text-secondary); font-size: var(--size-small); }
+      .x-note {
+        margin-top: 16px; padding: 20px 22px; border-radius: var(--r-m);
+        border: 1.5px dashed rgb(224 162 27 / 0.5);
+      }
+      .x-note strong { display: block; font: 800 var(--size-heading) / 1.5 var(--sans); margin-bottom: 6px; }
+      .x-note p { color: var(--text-secondary); }
+
+      /* Ads grid */
+      .x-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+      @media (min-width: 761px) { .x-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+      @media (min-width: 900px) { .x-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+      .x-tile { margin: 0; display: grid; gap: 8px; }
+      .x-zoom {
+        display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in;
+        border-radius: var(--r-s); overflow: hidden; background: var(--x-navy-2);
+        box-shadow: 0 0 0 1px var(--stroke-primary), 0 10px 30px rgb(0 0 0 / 0.3);
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) ease;
+      }
+      .x-zoom:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgb(42 108 240 / 0.6), 0 14px 40px rgb(30 91 255 / 0.35); }
+      .x-zoom img { width: 100%; height: auto; }
+      .x-tile figcaption { font: 600 var(--size-small) / 1.5 var(--sans); }
+      .x-tile figcaption small { display: block; color: var(--text-secondary); font-weight: 400; }
+
+      /* Carousel */
+      .x-carousel { position: relative; max-width: 480px; margin-inline: auto; }
+      .x-carousel__frame {
+        position: relative; border-radius: var(--r-m); overflow: hidden; background: var(--x-navy-2);
+        box-shadow: 0 0 0 1px var(--stroke-primary), 0 20px 60px rgb(30 91 255 / 0.3);
+      }
+      .x-track {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+        overscroll-behavior-x: contain; scrollbar-width: none;
+      }
+      .x-track::-webkit-scrollbar { display: none; }
+      .x-slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+      .x-slide .x-zoom { border-radius: 0; box-shadow: none; transform: none; }
+      .x-count {
+        position: absolute; top: 12px; inset-inline-end: 12px; z-index: 2;
+        padding: 2px 10px; border-radius: var(--r-pill); background: rgb(10 22 48 / 0.7);
+        font: 600 var(--size-caption) / 1.6 var(--sans); color: #fff; direction: ltr;
+        pointer-events: none;
+      }
+      .x-arrow {
+        position: absolute; top: 50%; z-index: 2; translate: 0 -50%;
+        width: var(--tap); height: var(--tap); display: grid; place-items: center;
+        border: 0; border-radius: 50%; cursor: pointer;
+        background: rgb(255 255 255 / 0.92); color: var(--x-navy);
+        box-shadow: 0 4px 16px rgb(0 0 0 / 0.3);
+        transition: opacity var(--dur-quick) ease;
+      }
+      .x-arrow--prev { inset-inline-start: 10px; }
+      .x-arrow--next { inset-inline-end: 10px; }
+      .x-arrow[disabled] { opacity: 0; pointer-events: none; }
+      .x-dots { display: flex; justify-content: center; gap: 2px; margin-top: 10px; }
+      .x-dots span { width: 14px; height: 20px; display: grid; place-items: center; }
+      .x-dots span::before {
+        content: ""; width: 7px; height: 7px; border-radius: 50%;
+        background: rgb(255 255 255 / 0.3); transition: background var(--dur-quick) ease, transform var(--dur-quick) ease;
+      }
+      .x-dots span.is-on::before { background: var(--x-gold); transform: scale(1.25); }
+      .x-caption { text-align: center; font: 600 var(--size-small) / 1.6 var(--sans); min-height: 2em; }
+      .x-caption span { color: var(--x-gold); }
+
+      /* Closing band */
+      .x-band {
+        text-align: center; display: grid; justify-items: center; gap: 16px;
+        padding: clamp(36px, 6vw, 64px) var(--gutter); border-radius: var(--r-xl);
+        background:
+          radial-gradient(70% 90% at 50% 0%, rgb(42 108 240 / 0.55), transparent 70%),
+          linear-gradient(160deg, #13254a, var(--x-navy-2));
+        border: 1px solid var(--stroke-primary);
+      }
+      .x-band h2 { font: var(--type-display); font-size: clamp(28px, 5vw, 44px); }
+      .x-band p { color: var(--text-secondary); }
+
+      /* Lightbox */
+      .x-lightbox {
+        width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0;
+        border: 0; background: rgb(5 11 26 / 0.94); color: #fff;
+      }
+      .x-lightbox::backdrop { background: rgb(5 11 26 / 0.9); }
+      .x-lightbox[open] { display: grid; place-items: center; }
+      .x-lightbox img {
+        max-width: min(94vw, 900px); max-height: 86dvh; width: auto; height: auto;
+        object-fit: contain; border-radius: var(--r-s); box-shadow: 0 20px 80px rgb(30 91 255 / 0.35);
+      }
+      .x-lightbox__close {
+        position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); inset-inline-end: 12px;
+        width: var(--tap); height: var(--tap); border: 0; border-radius: 50%; cursor: pointer;
+        background: #22355e; color: #fff; font: 400 28px/1 var(--sans);
+      }
+      .x-lightbox__cap {
+        position: absolute; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); inset-inline: 16px;
+        text-align: center; font: 600 var(--size-small) / 1.5 var(--sans); color: var(--text-secondary);
+      }
+      .x-ltr { direction: ltr; unicode-bidi: isolate; }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="x-hero" aria-label="المقدمة">
+          <div class="x-hero__copy">
+            <p class="x-brand">أحمد حاسوق · <bdi>ahmeed_4_design</bdi></p>
+            <h1>كل فكرة وتصميم ببالك، <em>حلّها وتنفيذها عنّا</em></h1>
+            <p class="x-hero__sub">مصمم جرافيك · هويات بصرية، إعلانات، وكاروسيلات للسوشيال ميديا</p>
+            <div class="x-actions">
+              <a class="x-cta" href="https://instagram.com/ahmeed_4_design" target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                راسلني على إنستغرام
+              </a>
+              <a class="x-cta x-cta--ghost" href="https://wa.me/963935994069" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg>
+                واتساب
+              </a>
+              <a class="x-cta x-cta--ghost" href="mailto:ahmadhasok0@gmail.com">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                الإيميل
+              </a>
+            </div>
+          </div>
+          <figure class="x-hero__shot">
+            <button class="x-zoom" type="button" data-caption="المنشورات المثبّتة على الحساب">
+              <img src="hero-pinned-triptych.jpg" alt="ثلاثة منشورات مثبّتة على إنستغرام تتصل معاً في لوحة واحدة عريضة" />
+            </button>
+          </figure>
+        </section>
+
+        <section class="section" id="services" data-nav="الخدمات">
+          <div class="head"><h2><span class="x-mark">الخدمات</span></h2></div>
+          <div class="x-services">
+            <div class="x-service">
+              <div class="x-service__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg></div>
+              <h3>المونتاج والتصوير</h3>
+              <p>فيديوهات وصور جاهزة للنشر على حساباتك.</p>
+            </div>
+            <div class="x-service">
+              <div class="x-service__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div>
+              <h3>الهوية والعلامة التجارية</h3>
+              <p>شعار وألوان وخطوط تعطي علامتك شخصية واضحة.</p>
+            </div>
+            <div class="x-service">
+              <div class="x-service__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
+              <h3>إدارة الحسابات والتسويق</h3>
+              <p>محتوى منتظم وإعلانات توصل لجمهورك.</p>
+            </div>
+            <div class="x-service">
+              <div class="x-service__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="8" rx="2"/><path d="M6 14h12v8H6z"/></svg></div>
+              <h3>التصاميم المطبوعة</h3>
+              <p>بروشورات ورول أب جاهزة للطباعة.</p>
+            </div>
+          </div>
+          <div class="x-note">
+            <strong>لا تصمم كلشي بالذكاء الاصطناعي، وتعال خود تصميم احترافي يميزك بالسوق</strong>
+            <p>أستخدم الذكاء الاصطناعي لتوليد بعض العناصر، وبعدها أصمم القطعة النهائية بنفسي.</p>
+          </div>
+        </section>
+
+        <section class="section" id="about" data-nav="عنّي">
+          <div class="head"><h2><span class="x-mark">عنّي</span></h2></div>
+          <div class="x-about">
+            <figure>
+              <button class="x-zoom" type="button" data-caption="أنا أحمد حاسوق"><img src="print-brochure-6.jpg" alt="شريحة تعريفية بأحمد حاسوق مع صورته" loading="lazy" /></button>
+            </figure>
+            <div>
+              <h3>أنا أحمد حاسوق</h3>
+              <ul>
+                <li>خبرة ٥ سنوات في تصميم الغرافيك (شعارات وهويات بصرية وسوشيال ميديا)</li>
+                <li>مدير المكتب الإعلامي لكلية الهمك في حمص لمدة سنتين</li>
+                <li>خبرة في المونتاج وكتابة المحتوى والتصوير وإدارة صفحات السوشيال</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="ads" data-nav="إعلانات">
+          <div class="head"><h2><span class="x-mark">تصاميم إعلانية</span></h2></div>
+          <div class="x-grid">
+            <figure class="x-tile">
+              <button class="x-zoom" type="button"><img src="ad-wanted-creatives-chair.jpg" alt="إعلان «مطلوب مبدعين» مع كرسي فارغ" /></button>
+              <figcaption>«مطلوب مبدعين» للانضمام إلى مكتب الإعلام <small>عنصر مولّد بالذكاء الاصطناعي</small></figcaption>
+            </figure>
+            <figure class="x-tile">
+              <button class="x-zoom" type="button"><img src="ad-mecagent-workshop.jpg" alt="إعلان ورشة MecAgent و SOLIDWORKS" loading="lazy" /></button>
+              <figcaption>ورشة <span class="x-ltr">MecAgent × SOLIDWORKS</span></figcaption>
+            </figure>
+            <figure class="x-tile">
+              <button class="x-zoom" type="button"><img src="ad-soon-stairs.jpg" alt="إعلان «قريباً» مع درج" loading="lazy" /></button>
+              <figcaption>«قريباً» إطلاق وجهتك الأكاديمية</figcaption>
+            </figure>
+            <figure class="x-tile">
+              <button class="x-zoom" type="button"><img src="ad-sharia-invitation.jpg" alt="دعوة عامة لندوة حوارية في كلية الشريعة" loading="lazy" /></button>
+              <figcaption>دعوة عامة لندوة حوارية، كلية الشريعة</figcaption>
+            </figure>
+            <figure class="x-tile">
+              <button class="x-zoom" type="button"><img src="ad-university-life-seminar.jpg" alt="إعلان ندوة صناعة الحياة الجامعية" loading="lazy" /></button>
+              <figcaption>ندوة صناعة الحياة الجامعية</figcaption>
+            </figure>
+            <figure class="x-tile">
+              <button class="x-zoom" type="button"><img src="ad-reading-competition.jpg" alt="إعلان مسابقة قراءة كتاب شروط النهضة" loading="lazy" /></button>
+              <figcaption>مسابقة جامعية لقراءة كتاب «شروط النهضة» لمالك بن نبي</figcaption>
+            </figure>
+            <figure class="x-tile">
+              <button class="x-zoom" type="button"><img src="ad-congrats.jpg" alt="بطاقة تهنئة" loading="lazy" /></button>
+              <figcaption>بطاقة تهنئة</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section" id="print" data-nav="مطبوعات">
+          <div class="head"><h2><span class="x-mark">تصاميم مطبوعة</span></h2></div>
+          <div class="x-prints">
+            <div class="x-print">
+              <h3>بروشور تعريفي بفروع كلية الهندسة الميكانيكية والكهربائية</h3>
+              <p class="x-print__sub">كاروسيل · ٥ شرائح</p>
+              <div class="x-carousel" data-carousel>
+                <div class="x-carousel__frame">
+                  <p class="x-count"></p>
+                  <div class="x-track">
+                    <div class="x-slide"><button class="x-zoom" type="button" data-caption="الغلاف"><img src="print-brochure-1.jpg" alt="غلاف البروشور التعريفي بفروع كلية الهمك" /></button></div>
+                    <div class="x-slide"><button class="x-zoom" type="button" data-caption="البروشور مطبوعاً"><img src="print-brochure-2.jpg" alt="البروشور مطبوعاً" loading="lazy" /></button></div>
+                    <div class="x-slide"><button class="x-zoom" type="button" data-caption="البروشور مفتوحاً"><img src="print-brochure-3.jpg" alt="البروشور مفتوحاً" loading="lazy" /></button></div>
+                    <div class="x-slide"><button class="x-zoom" type="button" data-caption="البروشور واقفاً"><img src="print-brochure-4.jpg" alt="البروشور واقفاً" loading="lazy" /></button></div>
+                    <div class="x-slide"><button class="x-zoom" type="button" data-caption="ما يميز خدمتنا في تصميم البروشور"><img src="print-brochure-5.jpg" alt="ما يميز خدمتنا في تصميم البروشور" loading="lazy" /></button></div>
+                  </div>
+                </div>
+                <div class="x-dots" aria-hidden="true"></div>
+                <p class="x-caption" aria-live="polite"></p>
+              </div>
+              <p class="x-print__link"><a class="link" href="https://www.instagram.com/ahmeed_4_design/p/DdyYflrCuYZ/" target="_blank" rel="noopener">شوف المنشور على إنستغرام</a></p>
+            </div>
+            <div class="x-print">
+              <h3>رول أب بطولة حمص للروبوت (فئة السومو)</h3>
+              <p class="x-print__sub">مع مراعاة الهوية البصرية للهيئة الطلابية في كلية الهمك</p>
+              <div class="x-carousel" data-carousel>
+                <div class="x-carousel__frame">
+                  <p class="x-count"></p>
+                  <div class="x-track">
+                    <div class="x-slide"><button class="x-zoom" type="button" data-caption="الغلاف"><img src="print-rollup-1.jpg" alt="غلاف رول أب بطولة حمص للروبوت" /></button></div>
+                    <div class="x-slide"><button class="x-zoom" type="button" data-caption="الرول أب بالموقع"><img src="print-rollup-2.jpg" alt="الرول أب في موقع البطولة" loading="lazy" /></button></div>
+                    <div class="x-slide"><button class="x-zoom" type="button" data-caption="لقطة تانية"><img src="print-rollup-3.jpg" alt="لقطة ثانية للرول أب" loading="lazy" /></button></div>
+                    <div class="x-slide"><button class="x-zoom" type="button" data-caption="ما يميز خدمتنا في تصميم الرول أب"><img src="print-rollup-4.jpg" alt="ما يميز خدمتنا في تصميم الرول أب" loading="lazy" /></button></div>
+                  </div>
+                </div>
+                <div class="x-dots" aria-hidden="true"></div>
+                <p class="x-caption" aria-live="polite"></p>
+              </div>
+              <p class="x-print__link"><a class="link" href="https://www.instagram.com/ahmeed_4_design/p/Ddi6-PLCm6L/" target="_blank" rel="noopener">شوف المنشور على إنستغرام</a></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="majors" data-nav="الاختصاصات">
+          <div class="head">
+            <p class="head__eyebrow">كاروسيل · ٩ شرائح</p>
+            <h2><span class="x-mark">التعريف باختصاصات كلية الهندسة الميكانيكية والكهربائية</span></h2>
+          </div>
+          <div class="x-carousel" data-carousel>
+            <div class="x-carousel__frame">
+              <p class="x-count"></p>
+              <div class="x-track">
+                <div class="x-slide"><button class="x-zoom" type="button" data-caption="الغلاف: «الحل بفروع كلية الهمك»"><img src="majors-1.jpg" alt="الغلاف: خوذة مع عبارة الحل بفروع كلية الهمك" /></button></div>
+                <div class="x-slide"><button class="x-zoom" type="button" data-caption="هندسة القوى الميكانيكية"><img src="majors-2.jpg" alt="هندسة القوى الميكانيكية" loading="lazy" /></button></div>
+                <div class="x-slide"><button class="x-zoom" type="button" data-caption="هندسة التصميم والإنتاج"><img src="majors-3.jpg" alt="هندسة التصميم والإنتاج" loading="lazy" /></button></div>
+                <div class="x-slide"><button class="x-zoom" type="button" data-caption="هندسة المعادن"><img src="majors-4.jpg" alt="هندسة المعادن" loading="lazy" /></button></div>
+                <div class="x-slide"><button class="x-zoom" type="button" data-caption="هندسة الميكاترونيك"><img src="majors-5.jpg" alt="هندسة الميكاترونيك" loading="lazy" /></button></div>
+                <div class="x-slide"><button class="x-zoom" type="button" data-caption="هندسة التحكم الآلي والحواسيب"><img src="majors-6.jpg" alt="هندسة التحكم الآلي والحواسيب" loading="lazy" /></button></div>
+                <div class="x-slide"><button class="x-zoom" type="button" data-caption="هندسة الإلكترونيات والاتصالات"><img src="majors-7.jpg" alt="هندسة الإلكترونيات والاتصالات" loading="lazy" /></button></div>
+                <div class="x-slide"><button class="x-zoom" type="button" data-caption="هندسة الطاقة الكهربائية"><img src="majors-8.jpg" alt="هندسة الطاقة الكهربائية" loading="lazy" /></button></div>
+                <div class="x-slide"><button class="x-zoom" type="button" data-caption="الختام: «قريباً»"><img src="majors-9.jpg" alt="شريحة الختام: قريباً" loading="lazy" /></button></div>
+              </div>
+            </div>
+            <div class="x-dots" aria-hidden="true"></div>
+            <p class="x-caption" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="section" id="register" data-nav="التسجيل">
+          <div class="head">
+            <p class="head__eyebrow">كاروسيل · ٥ شرائح</p>
+            <h2><span class="x-mark">دليل التسجيل في كلية الهندسة</span></h2>
+          </div>
+          <div class="x-carousel" data-carousel>
+            <div class="x-carousel__frame">
+              <p class="x-count"></p>
+              <div class="x-track">
+                <div class="x-slide"><button class="x-zoom" type="button" data-caption="«ضايع وما عرفان كيف تسجل؟»"><img src="reg-1-lost.jpg" alt="ضايع وما عرفان كيف تسجل؟" /></button></div>
+                <div class="x-slide"><button class="x-zoom" type="button" data-caption="الأوراق للشهادات السورية"><img src="reg-2-syrian-certs.jpg" alt="الأوراق المطلوبة للشهادات السورية" loading="lazy" /></button></div>
+                <div class="x-slide"><button class="x-zoom" type="button" data-caption="الأوراق للشهادات الخارجية"><img src="reg-3-foreign-certs.jpg" alt="الأوراق المطلوبة للشهادات الخارجية" loading="lazy" /></button></div>
+                <div class="x-slide"><button class="x-zoom" type="button" data-caption="مكتب الهيئة الطلابية"><img src="reg-4-office.jpg" alt="مكتب الهيئة الطلابية" loading="lazy" /></button></div>
+                <div class="x-slide"><button class="x-zoom" type="button" data-caption="«الهيئة الطلابية منكم وإليكم»"><img src="reg-5-minkum-wa-ilaykum.jpg" alt="الهيئة الطلابية منكم وإليكم" loading="lazy" /></button></div>
+              </div>
+            </div>
+            <div class="x-dots" aria-hidden="true"></div>
+            <p class="x-caption" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="section" id="contact" data-nav="تواصل">
+          <div class="x-band">
+            <h2>عندك فكرة؟ خلّينا نحوّلها لتصميم</h2>
+            <p>إنستغرام <bdi class="x-ltr">@ahmeed_4_design</bdi> · واتساب <a class="link" dir="ltr" href="https://wa.me/963935994069" target="_blank" rel="noopener">+963 935 994 069</a> · الإيميل <a class="link" dir="ltr" href="mailto:ahmadhasok0@gmail.com">ahmadhasok0@gmail.com</a></p>
+            <div class="x-actions">
+              <a class="x-cta" href="https://instagram.com/ahmeed_4_design" target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                راسلني على إنستغرام
+              </a>
+              <a class="x-cta x-cta--ghost" href="https://wa.me/963935994069" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg>
+                واتساب
+              </a>
+              <a class="x-cta x-cta--ghost" href="mailto:ahmadhasok0@gmail.com">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                الإيميل
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="foot">
+        <p>© أحمد حاسوق · <bdi>ahmeed_4_design</bdi></p>
+        <nav aria-label="العودة إلى الأقسام" data-auto></nav>
+      </footer>
+    </div>
+
+    <dialog class="x-lightbox" id="lightbox" aria-label="عرض التصميم">
+      <button class="x-lightbox__close" type="button" aria-label="إغلاق">×</button>
+      <p class="x-lightbox__cap"></p>
+    </dialog>
+
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        // Carousels: RTL, so slide 1 sits on the right and scrollLeft runs negative.
+        document.querySelectorAll("[data-carousel]").forEach(function (box) {
+          var track = box.querySelector(".x-track");
+          var slides = Array.prototype.slice.call(track.children);
+          var dotsBox = box.querySelector(".x-dots");
+          var count = box.querySelector(".x-count");
+          var cap = box.querySelector(".x-caption");
+          var frame = box.querySelector(".x-carousel__frame");
+          var n = slides.length, current = -1;
+          var sign = getComputedStyle(track).direction === "rtl" ? -1 : 1;
+
+          var prev = document.createElement("button");
+          prev.className = "x-arrow x-arrow--prev"; prev.type = "button"; prev.setAttribute("aria-label", "الشريحة السابقة");
+          prev.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+          var next = document.createElement("button");
+          next.className = "x-arrow x-arrow--next"; next.type = "button"; next.setAttribute("aria-label", "الشريحة التالية");
+          next.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>';
+          frame.appendChild(prev); frame.appendChild(next);
+
+          var dots = slides.map(function (s, i) {
+            var d = document.createElement("span");
+            dotsBox.appendChild(d);
+            return d;
+          });
+
+          function go(i) {
+            i = Math.max(0, Math.min(n - 1, i));
+            track.scrollTo({ left: sign * i * track.clientWidth });
+          }
+          function update() {
+            var i = Math.round(Math.abs(track.scrollLeft) / Math.max(1, track.clientWidth));
+            i = Math.max(0, Math.min(n - 1, i));
+            if (i === current) return;
+            current = i;
+            dots.forEach(function (d, k) { d.classList.toggle("is-on", k === i); });
+            count.textContent = (i + 1) + " / " + n;
+            cap.innerHTML = '<span>' + (i + 1) + '</span> · ' + (slides[i].querySelector("[data-caption]").getAttribute("data-caption"));
+            prev.disabled = i === 0; next.disabled = i === n - 1;
+          }
+          prev.addEventListener("click", function () { go(current - 1); });
+          next.addEventListener("click", function () { go(current + 1); });
+          track.addEventListener("scroll", update, { passive: true });
+          window.addEventListener("resize", function () { var keep = Math.max(0, current); track.style.scrollBehavior = "auto"; go(keep); track.style.scrollBehavior = ""; current = -1; update(); });
+          track.setAttribute("tabindex", "0");
+          track.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowLeft") { e.preventDefault(); go(current + 1); }
+            if (e.key === "ArrowRight") { e.preventDefault(); go(current - 1); }
+          });
+          update();
+        });
+
+        // Lightbox: reuse the tapped image's own source, so it works once the page is folded.
+        var lb = document.getElementById("lightbox");
+        var lbImg = document.createElement("img");
+        var lbAdded = false;
+        var lbCap = lb.querySelector(".x-lightbox__cap");
+        document.querySelectorAll(".x-zoom").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var img = btn.querySelector("img");
+            var fig = btn.closest("figure");
+            var figcap = fig && fig.querySelector("figcaption");
+            lbImg.src = img.currentSrc || img.src;
+            lbImg.alt = img.alt;
+            if (!lbAdded) { lb.insertBefore(lbImg, lbCap); lbAdded = true; }
+            lbCap.textContent = btn.getAttribute("data-caption") || (figcap ? figcap.textContent.trim() : img.alt);
+            if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
+          });
+        });
+        function close() { if (lb.close) lb.close(); else lb.removeAttribute("open"); }
+        lb.querySelector(".x-lightbox__close").addEventListener("click", close);
+        lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+      })();
+    </script>
+  </body>
+</html>
